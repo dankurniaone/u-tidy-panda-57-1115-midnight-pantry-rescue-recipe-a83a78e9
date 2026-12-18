@@ -1,19 +1,44 @@
+#!/usr/bin/env python3
+"""Midnight Pantry Rescue recipe card generator.
+
+Writes entry.txt (600-950 characters) to MAKEFUN_OUTPUT_DIR,
+or to the current directory when the variable is unset.
+"""
+
 import os
+from pathlib import Path
 
-CARD = """Midnight Chilli-Peanut Noodles (1 bowl, 10 min)
-90g spaghetti or dried noodles, 80g frozen peas
-2 tbsp (32g) peanut butter (crunchy if you have it), 1 tbsp soy sauce
-2 tsp rice vinegar, 1 tsp sugar, 1 tbsp chilli crisp
-1 small garlic clove, grated; spring onion to top (optional)
+ENTRY = """MIDNIGHT PANTRY RESCUE: POTATO-CHIP TORTILLA
+Serves 2 | 18 minutes | One 20cm pan
 
-1. Boil noodles in 1 litre water + 1 tsp salt, 1 min under packet time; peas in for the last 2 min. Save 150ml cooking water, drain.
-2. In your eating bowl, whisk peanut butter, soy, vinegar, sugar and garlic with 3 tbsp hot cooking water until pourable.
-3. Add noodles and peas. Toss 30 seconds, splashing in cooking water 1 tbsp at a time, until glossy and coated, never soupy.
-4. Top with chilli crisp and spring onion. Eat now, while the sauce clings.
+INGREDIENTS
+6 large eggs (300g shelled)
+150g plain salted potato chips, crushed to 2-3cm shards
+80g onion, thinly sliced (or 1 tsp onion powder)
+2 tbsp (30ml) olive oil
+1/2 tsp smoked paprika
+1/2 tsp black pepper
+1 tsp lemon juice, plus mayo to serve
+No extra salt: the chips season it.
 
-Pro tip: Vinegar goes in the bowl, not the pot. Boiled acid turns flat; at the end it stays bright against the peanut butter.
-No chilli crisp? Warm 1 tsp chilli flakes in 1 tbsp oil, 20 seconds."""
+METHOD
+1. Whisk eggs, paprika, pepper and lemon. Fold in chips; rest 10 minutes, pressing chips under egg until soft like fried potato.
+2. Cook onion in oil over medium heat 4 minutes until sweet, not brown. Pour in egg mixture and level it.
+3. Cover, cook on low 5 minutes until edges set and centre still wobbles. Slide onto a plate, flip back into pan, cook 2 minutes.
+4. Rest 3 minutes. Cut into wedges; serve warm with mayo.
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(CARD)
+PRO TIP
+Plain or paprika chips only; sour-cream or cheese turn greasy and mask the egg. The 10-minute soak is the whole trick.
+"""
+
+
+def main() -> None:
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "."))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    output_path = output_dir / "entry.txt"
+    output_path.write_text(ENTRY, encoding="utf-8")
+    print(f"Wrote {output_path} ({len(ENTRY)} chars)")
+
+
+if __name__ == "__main__":
+    main()
