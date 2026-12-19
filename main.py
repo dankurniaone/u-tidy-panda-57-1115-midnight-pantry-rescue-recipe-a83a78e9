@@ -1,33 +1,32 @@
 import os
 
-CARD = """LEMON TUNA-PEA PASTA, CRISPY CRUMBS
-Serves 1, 12 minutes.
+LINE = (
+    "12:47 a.m. rescue: smear the last tortilla with 1 spoon of peanut "
+    "butter and a zigzag of sriracha, line it with 2 chopped pickles and "
+    "a fistful of crushed pretzels, roll it tight, and toast it seam-side "
+    "down in a dry pan, 40 seconds a side: a warm, crunchy Bangkok street "
+    "wrap you eat over the sink in four bites, no plate to wash."
+)
 
-INGREDIENTS: 100g spaghetti; 80g tuna in oil, oil reserved; 80g frozen peas; 25g panko; 1 garlic clove, sliced; 1/2 tsp chilli flakes; 1/2 lemon, zest and juice; 120ml pasta water.
 
-1. Boil pasta in salted water to 1 minute shy of packet time; peas in for the last 2 minutes. Reserve water, drain.
-2. Meanwhile toast panko in half the tuna oil, medium heat, 2-3 minutes until deep golden. Set aside.
-3. Warm remaining oil; garlic and chilli, 30 seconds, fragrant not brown.
-4. Add pasta, peas, tuna in big flakes, 80ml pasta water. Toss hard 1 minute until glossy; splash more if dry.
-5. Off heat, lemon zest and juice in. Toss, bowl, crumbs on top.
+def main():
+    targets = []
+    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if env_dir:
+        targets.append(os.path.join(env_dir, "entry.txt"))
+    targets.append("/output/entry.txt")
+    targets.append(os.path.join("output", "entry.txt"))
+    for path in targets:
+        try:
+            folder = os.path.dirname(path)
+            if folder:
+                os.makedirs(folder, exist_ok=True)
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(LINE + "\n")
+        except OSError:
+            pass
+    print(LINE)
 
-PRO TIP: Crumbs last, lemon off heat. Crunch and brightness survive; starchy water makes it silky, no cream.
-"""
 
-paths = []
-output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-if output_dir:
-    paths.append(os.path.join(output_dir, "entry.txt"))
-paths.extend(("/output/entry.txt", "output/entry.txt", "entry.txt"))
-
-for path in paths:
-    try:
-        directory = os.path.dirname(path)
-        if directory:
-            os.makedirs(directory, exist_ok=True)
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(CARD)
-    except OSError:
-        pass
-
-print(CARD)
+if __name__ == "__main__":
+    main()
