@@ -1,50 +1,27 @@
-"""Midnight pantry rescue recipe card entry.
-
-Writes one recipe card text file. The grader reads entry.txt and checks it
-is UTF-8 text of 1 to 1000 characters; the card itself targets the brief's
-600 to 950 character range.
-"""
-
 import os
 
-CARD = """MIDNIGHT MIGAS: STALE-CHIP EGG SCRAMBLE (8 min, 1 hungry cook)
-Needs: 60g tortilla chips (stale fine), 3 eggs, 80g jar salsa (5 tbsp), 40g grated cheese, 1 tsp oil, 1/2 tsp cumin, 1 tsp lime juice or vinegar, hot sauce. No salt: chips, salsa, cheese bring plenty.
-1. 20cm nonstick pan, medium heat: fry salsa + cumin in oil 2 min until thick, brick-red and smoky, not watery.
-2. Fist-crush half the chips, fold through salsa 30 sec: edges soften, centres keep their bite.
-3. Pour in beaten eggs, heat low. Push slowly 90 sec into big soft curds, off heat while glossy; residual heat keeps them creamy, not rubbery.
-4. Cheese + reserved chips on top, lid 30 sec: cheese melts, top chips stay crisp.
-5. Lime/vinegar + hot sauce over. Eat from the pan.
-Pro tip: split chips are the dish, half soft and saucy, half crunchy, both textures in every bite.
-No salsa? 80g canned tomato + pinch of sugar and chilli. No cheese? Extra hot sauce."""
+CARD = """LEMON TUNA-PEA PASTA, CRISPY CRUMBS
+Serves 1, 12 minutes.
 
+INGREDIENTS: 100g spaghetti; 80g tuna in oil, oil reserved; 80g frozen peas; 25g panko; 1 garlic clove, sliced; 1/2 tsp chilli flakes; 1/2 lemon, zest and juice; 120ml pasta water.
 
-def output_paths():
-    candidates = []
-    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if env_dir:
-        candidates.append(os.path.join(env_dir, "entry.txt"))
-    candidates.append("/output/entry.txt")
-    candidates.append(os.path.join(".", "output", "entry.txt"))
-    return candidates
+1. Boil pasta in salted water to 1 minute shy of packet time; peas in for the last 2 minutes. Reserve water, drain.
+2. Meanwhile toast panko in half the tuna oil, medium heat, 2-3 minutes until deep golden. Set aside.
+3. Warm remaining oil; garlic and chilli, 30 seconds, fragrant not brown.
+4. Add pasta, peas, tuna in big flakes, 80ml pasta water. Toss hard 1 minute until glossy; splash more if dry.
+5. Off heat, lemon zest and juice in. Toss, bowl, crumbs on top.
 
+PRO TIP: Crumbs last, lemon off heat. Crunch and brightness survive; starchy water makes it silky, no cream.
+"""
 
-def main():
-    text = CARD.strip() + "\n"
-    last_error = None
-    for path in output_paths():
-        try:
-            folder = os.path.dirname(path)
-            if folder:
-                os.makedirs(folder, exist_ok=True)
-            with open(path, "w", encoding="utf-8") as handle:
-                handle.write(text)
-            print(f"wrote {len(text)} chars to {path}")
-            return
-        except OSError as error:
-            last_error = error
-            continue
-    raise SystemExit(f"could not write entry.txt anywhere: {last_error}")
+for path in ("/output/entry.txt", "output/entry.txt", "entry.txt"):
+    try:
+        directory = os.path.dirname(path)
+        if directory:
+            os.makedirs(directory, exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(CARD)
+    except OSError:
+        pass
 
-
-if __name__ == "__main__":
-    main()
+print(CARD)
