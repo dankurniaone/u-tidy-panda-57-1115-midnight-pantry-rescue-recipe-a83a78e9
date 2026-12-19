@@ -14,7 +14,13 @@ INGREDIENTS: 100g spaghetti; 80g tuna in oil, oil reserved; 80g frozen peas; 25g
 PRO TIP: Crumbs last, lemon off heat. Crunch and brightness survive; starchy water makes it silky, no cream.
 """
 
-for path in ("/output/entry.txt", "output/entry.txt", "entry.txt"):
+paths = []
+output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+if output_dir:
+    paths.append(os.path.join(output_dir, "entry.txt"))
+paths.extend(("/output/entry.txt", "output/entry.txt", "entry.txt"))
+
+for path in paths:
     try:
         directory = os.path.dirname(path)
         if directory:
